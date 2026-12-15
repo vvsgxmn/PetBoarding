@@ -1,30 +1,29 @@
-# 基于Spring Boot+Vue的宠物寄养管理系统
+# 基于SpringBoot+Vue的宠物寄养机构管理系统
 
-![Spring Boot](https://img.shields.io/badge/-Spring%20Boot-6DB33F?style=flat-square&logo=spring-boot&logoColor=white) ![Vue3](https://img.shields.io/badge/-Vue3-grey?style=flat-square) ![MySQL](https://img.shields.io/badge/-MySQL-4479A1?style=flat-square&logo=mysql&logoColor=white) ![宠物寄养](https://img.shields.io/badge/-宠物寄养-grey?style=flat-square) 
-
-## 项目介绍
+![Spring Boot](https://img.shields.io/badge/-Spring%20Boot-6DB33F?style=flat-square&logo=spring-boot&logoColor=white) ![Vue3](https://img.shields.io/badge/-Vue3-grey?style=flat-square) ![MySQL](https://img.shields.io/badge/-MySQL-4479A1?style=flat-square&logo=mysql&logoColor=white) ![MyBatis](https://img.shields.io/badge/-MyBatis-000000?style=flat-square&logo=mybatis&logoColor=white) 
 
 ## 项目介绍
 
-一套完整的宠物寄养管理系统，涵盖宠物主人端和机构管理后台两个界面，支持多角色（宠物主人、机构管理员、平台管理员）登录使用。
+本系统是一款面向宠物寄养机构与宠物主人的宠物寄养机构管理平台，针对传统寄养门店服务项目展示不规范、预约沟通成本高、在院照料过程缺乏记录以及多端协同难等痛点，将服务发布、在线预约、订单支付、日常照料与评价反馈纳入统一数字平台，构建“服务浏览—预约审核—支付寄养—照料记录—评价回复”的标准化机构寄养闭环。
 
-## 功能模块
+系统采用 SpringBoot + Vue3 前后端分离架构，结合 Spring Security、JWT 与 Pinia 实现无状态鉴权与状态管理，严格隔离宠物主人、机构管理员与平台管理员三类角色权限；内置预约审核触发订单生成、服务状态流转校验、每日照料日志同步及图片文件存储等机制，适合作为毕业设计、课程设计与垂直服务业信息化实践参考。
 
-- **用户认证**：登录、注册，JWT Token 鉴权
-- **宠物管理**：宠物主人可添加、编辑、删除自己的宠物信息
-- **寄养服务浏览**：展示所有机构发布的寄养服务，支持按类型筛选
-- **预约管理**：宠物主人在线预约寄养服务，查看预约状态
-- **订单管理**：预约通过后生成订单，支持支付、寄养状态跟踪
-- **照料记录**：机构可填写每日照料记录，宠物主人可查看
-- **评价管理**：宠物主人对已完成的服务进行评价反馈
-- **机构后台**：机构管理员发布/管理寄养服务、审核预约、管理订单
-- **平台管理**：超级管理员管理所有用户账号，控制启用/禁用
-- **个人中心**：修改个人资料、头像、密码
+## 主要功能模块
+
+- **多角色安全认证与接口文档**：基于 Spring Security 与 JWT 实现注册登录与角色鉴权，集成 Knife4j 提供在线接口调试支持
+- **宠物档案与图片上传**：宠物主人可创建、编辑和删除名下宠物档案，结合文件上传功能维护宠物照片与基础护理信息
+- **寄养服务浏览与筛选**：前台展示机构发布的各类寄养套餐服务，支持主人按服务类型筛选并查看收费标准与详情
+- **在线预约申请与进度跟踪**：宠物主人选择对应宠物与寄养服务后提交预约申请，并在我的预约页面实时查看审核状态
+- **预约转订单与模拟支付**：机构审核通过预约后自动生成服务订单，支持模拟支付确认及寄养中、已完成等状态流转
+- **机构日常照料记录管理**：机构管理员每日登记宠物喂食、清洁与健康照料情况，宠物主人端可同步查阅照料日志
+- **服务评价与机构回复**：订单完成后宠物主人可对本次寄养服务进行评分与评价反馈，机构管理员可在后台进行回复处理
+- **机构服务套餐与运营管理**：机构后台支持寄养服务上下架与编辑维护，统一受理预约审核、订单调度与照料记录录入
+- **平台管理员用户管控**：平台超级管理员拥有全量用户管理视角，可维护宠物主人与机构管理员账号状态及角色权限
 
 ## 技术架构
 
-- **后端**：Spring Boot 2.7.18 + MyBatis-Plus 3.5.5 + Spring Security + JWT
-- **前端**：Vue 3.5 + Element Plus + Vite + Pinia + Vue Router
+- **后端**：Spring Boot 2.7.18 + Spring Security + MyBatis-Plus + JWT + Knife4j + Lombok
+- **前端**：Vue 3 + Vue Router + Pinia + Element Plus + TypeScript + Vite
 - **数据库**：MySQL 8.0
 
 <!-- screenshots-start -->
@@ -46,13 +45,15 @@
 
 <img src="https://fanhua-yingcai.oss-cn-shanghai.aliyuncs.com/AutoUpload/screenshots/petboarding/08-%E6%9C%BA%E6%9E%84%E8%AE%A2%E5%8D%95%E7%AE%A1%E7%90%86.png" alt="08-机构订单管理" width="600" />
 
-<img src="https://fanhua-yingcai.oss-cn-shanghai.aliyuncs.com/AutoUpload/screenshots/petboarding/UML%E5%9B%BE%E5%88%97%E8%A1%A8.png" alt="UML图列表" width="600" />
-
 <img src="https://fanhua-yingcai.oss-cn-shanghai.aliyuncs.com/AutoUpload/screenshots/petboarding/%E8%AE%BA%E6%96%87%E5%9B%BE1.png" alt="论文图1" width="600" />
 
 <img src="https://fanhua-yingcai.oss-cn-shanghai.aliyuncs.com/AutoUpload/screenshots/petboarding/%E8%AE%BA%E6%96%87%E5%9B%BE2.png" alt="论文图2" width="600" />
 
+<img src="https://fanhua-yingcai.oss-cn-shanghai.aliyuncs.com/AutoUpload/screenshots/petboarding/UML%E5%9B%BE%E5%88%97%E8%A1%A8.png" alt="UML图列表" width="600" />
+
 <!-- screenshots-end -->
+
+---
 
 ## 接毕业设计和论文
 
